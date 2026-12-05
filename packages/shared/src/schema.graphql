@@ -1,0 +1,63 @@
+scalar DateTime
+
+enum QuestionType {
+    TEXT
+    MULTIPLE_CHOICE
+    CHECKBOX
+    DATE
+}
+
+type Form {
+    id: ID!
+    title: String!
+    description: String
+    questions: [Question!]!
+    createdAt: DateTime!
+}
+
+type Question {
+    id: ID!
+    type: QuestionType!
+    title: String!
+    required: Boolean!
+    options: [String!]!
+}
+
+type Response {
+    id: ID!
+    formId: ID!
+    submittedAt: DateTime!
+    answers: [Answer!]!
+}
+
+type Answer {
+    questionId: ID!
+    values: [String!]!
+}
+
+input QuestionInput {
+    type: QuestionType!
+    title: String!
+    required: Boolean! = false
+    options: [String!]! = []
+}
+
+input AnswerInput {
+    questionId: ID!
+    values: [String!]!
+}
+
+type Query {
+    forms: [Form!]!
+    form(id: ID!): Form
+    responses(formId: ID!): [Response!]!
+}
+
+type Mutation {
+    createForm(
+        title: String!
+        description: String
+        questions: [QuestionInput!]!
+    ): Form!
+    submitResponse(formId: ID!, answers: [AnswerInput!]!): Response!
+}
