@@ -20,7 +20,8 @@
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "pretest": "pnpm codegen",
-        "test": "vitest run"
+        "test": "vitest run",
+        "verify": "pnpm codegen:check && pnpm lint && pnpm typecheck && pnpm test && pnpm build"
     },
     "devDependencies": {
         "@eslint/js": "9.39.5",
