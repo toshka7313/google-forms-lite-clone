@@ -54,13 +54,15 @@ describe('QuestionField', () => {
     it('renders checkbox choices and reports toggled values', () => {
         const { onToggle } = renderQuestion({
             id: 'checks',
-            title: 'Pick any',
+            title: 'Select multiple',
             type: 'CHECKBOX',
             required: false,
             options: ['A', 'B'],
         });
 
-        expect(screen.getByRole('group', { name: 'Pick any' })).toBeTruthy();
+        expect(
+            screen.getByRole('group', { name: 'Select multiple' }),
+        ).toBeTruthy();
         fireEvent.click(screen.getByRole('checkbox', { name: 'A' }));
         expect(onToggle).toHaveBeenCalledWith('A');
     });

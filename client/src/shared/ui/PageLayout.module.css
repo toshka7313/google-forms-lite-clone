@@ -64,6 +64,19 @@
     letter-spacing: -0.035em;
 }
 
+.titleRow h1:focus {
+    border-radius: var(--radius-control);
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+}
+
+.titleRow nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2);
+}
+
 @media (max-width: 38rem) {
     .headerInner,
     .main {
@@ -77,5 +90,9 @@
     .titleRow {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .titleRow nav {
+        justify-content: flex-start;
     }
 }

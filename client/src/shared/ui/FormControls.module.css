@@ -54,3 +54,8 @@ textarea.control {
     height: 1.1rem;
     accent-color: var(--color-brand);
 }
+
+.checkbox input:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}

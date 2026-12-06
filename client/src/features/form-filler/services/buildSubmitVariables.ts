@@ -16,13 +16,6 @@ export function buildSubmitVariables(
         formId: form.id,
         answers: form.questions.flatMap((question) => {
             const questionValues = values[question.id] ?? [];
-            if (
-                !question.required &&
-                !questionValues.some((value) => value.trim())
-            ) {
-                return [];
-            }
-
             if (!questionValues.some((value) => value.trim())) {
                 return [];
             }

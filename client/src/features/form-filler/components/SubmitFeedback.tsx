@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { LinkButton } from '../../../shared/ui/LinkButton';
 import { Button } from '../../../shared/ui/Button';
 import styles from './SubmitFeedback.module.css';
@@ -13,12 +14,20 @@ export function SubmitFeedback({
     onSubmitAnother,
     state,
 }: SubmitFeedbackProps) {
+    const feedbackRef = useRef<HTMLElement>(null);
+
+    useEffect(() => {
+        feedbackRef.current?.focus();
+    }, []);
+
     if (state === 'success') {
         return (
             <section
                 aria-live="polite"
                 className={styles.feedback}
+                ref={feedbackRef}
                 role="status"
+                tabIndex={-1}
             >
                 <p>Form submitted successfully!</p>
                 <div className={styles.actions}>
@@ -32,7 +41,13 @@ export function SubmitFeedback({
     }
 
     return (
-        <section aria-live="polite" className={styles.error} role="status">
+        <section
+            aria-live="polite"
+            className={styles.error}
+            ref={feedbackRef}
+            role="status"
+            tabIndex={-1}
+        >
             <p>{errorMessage ?? 'Your response could not be submitted.'}</p>
         </section>
     );
