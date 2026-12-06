@@ -4,5 +4,5 @@
         "noEmit": true,
         "types": ["node"]
     },
-    "include": ["codegen.ts"]
+    "include": ["codegen.ts", "vitest.config.ts"]
 }
