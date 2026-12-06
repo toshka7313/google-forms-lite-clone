@@ -8,7 +8,7 @@ export function FormBuilderPage() {
         <BuilderForm
             canSubmit={builder.canSubmit}
             draft={builder.draft}
-            errors={builder.errors}
+            errorsByPath={builder.errorsByPath}
             handlers={builder.handlers}
             isSaving={builder.isSaving}
             saveHint={builder.saveHint}

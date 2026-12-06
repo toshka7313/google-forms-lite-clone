@@ -3,7 +3,6 @@ import {
     MAX_FORM_TITLE_LENGTH,
     MAX_QUESTIONS,
 } from '@forms/shared';
-import type { ValidationIssue } from '@forms/shared';
 import { Button } from '../../../shared/ui/Button';
 import { PageLayout } from '../../../shared/ui/PageLayout';
 import { TextArea } from '../../../shared/ui/TextArea';
@@ -35,7 +34,7 @@ export interface FormBuilderHandlers {
 
 interface BuilderFormProps {
     draft: FormDraft;
-    errors: ValidationIssue[];
+    errorsByPath: Record<string, string>;
     handlers: FormBuilderHandlers;
     isSaving: boolean;
     canSubmit: boolean;
@@ -46,7 +45,7 @@ interface BuilderFormProps {
 
 export function BuilderForm({
     draft,
-    errors,
+    errorsByPath,
     handlers,
     isSaving,
     canSubmit,
@@ -54,13 +53,9 @@ export function BuilderForm({
     onSubmit,
     submitError,
 }: BuilderFormProps) {
-    const titleError = errors.find((issue) => issue.path === 'title')?.message;
-    const descriptionError = errors.find(
-        (issue) => issue.path === 'description',
-    )?.message;
-    const questionCountError = errors.find(
-        (issue) => issue.path === 'questions',
-    )?.message;
+    const titleError = errorsByPath.title;
+    const descriptionError = errorsByPath.description;
+    const questionCountError = errorsByPath.questions;
 
     return (
         <PageLayout title="Create a form">
@@ -110,7 +105,7 @@ export function BuilderForm({
                     )}
                     {draft.questions.map((question, index) => (
                         <QuestionCard
-                            errors={errors}
+                            errorsByPath={errorsByPath}
                             index={index}
                             key={question.clientId}
                             onMove={(direction) =>

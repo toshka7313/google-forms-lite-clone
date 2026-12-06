@@ -1,5 +1,4 @@
 import { MAX_QUESTION_TITLE_LENGTH } from '@forms/shared';
-import type { ValidationIssue } from '@forms/shared';
 import { Button } from '../../../shared/ui/Button';
 import { Checkbox } from '../../../shared/ui/Checkbox';
 import { TextField } from '../../../shared/ui/TextField';
@@ -9,7 +8,7 @@ import { QuestionTypeSelect } from './QuestionTypeSelect';
 import styles from './QuestionCard.module.css';
 
 interface QuestionCardProps {
-    errors: ValidationIssue[];
+    errorsByPath: Record<string, string>;
     index: number;
     onMove: (direction: 'up' | 'down') => void;
     onRemove: () => void;
@@ -24,7 +23,7 @@ interface QuestionCardProps {
 }
 
 export function QuestionCard({
-    errors,
+    errorsByPath,
     index,
     onMove,
     onRemove,
@@ -37,9 +36,7 @@ export function QuestionCard({
     question,
     questionCount,
 }: QuestionCardProps) {
-    const titleError = errors.find(
-        (issue) => issue.path === `questions[${index}].title`,
-    )?.message;
+    const titleError = errorsByPath[`questions[${index}].title`];
 
     return (
         <article className={styles.card}>
@@ -89,7 +86,7 @@ export function QuestionCard({
                     question.type === 'CHECKBOX') && (
                     <OptionsEditor
                         clientId={question.clientId}
-                        errors={errors}
+                        errorsByPath={errorsByPath}
                         onAdd={onOptionAdd}
                         onChange={onOptionChange}
                         onRemove={onOptionRemove}
