@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import styles from './PageLayout.module.css';
 
 interface PageLayoutProps {
@@ -9,6 +9,13 @@ interface PageLayoutProps {
 }
 
 export function PageLayout({ children, headerAction, title }: PageLayoutProps) {
+    const location = useLocation();
+    const titleRef = useRef<HTMLHeadingElement>(null);
+
+    useEffect(() => {
+        titleRef.current?.focus();
+    }, [location.key]);
+
     return (
         <div className={styles.layout}>
             <header className={styles.header}>
@@ -27,8 +34,12 @@ export function PageLayout({ children, headerAction, title }: PageLayoutProps) {
             </header>
             <main className={styles.main}>
                 <div className={styles.titleRow}>
-                    <h1>{title}</h1>
-                    {headerAction}
+                    <h1 ref={titleRef} tabIndex={-1}>
+                        {title}
+                    </h1>
+                    {headerAction && (
+                        <nav aria-label="Page actions">{headerAction}</nav>
+                    )}
                 </div>
                 {children}
             </main>
