@@ -1,14 +1,15 @@
 import type { FormsQuery } from '../../../shared/api/generated';
 import { getErrorMessage } from '../../../shared/lib/getErrorMessage';
 import type { FormsListState } from '../types';
+import type { useFormsQuery } from '../../../shared/api/enhancedApi';
 
-interface FormsListQueryResult {
+type FormsListQueryResult = Pick<
+    ReturnType<typeof useFormsQuery>,
+    'error' | 'isError' | 'isLoading'
+> & {
     data: FormsQuery | undefined;
-    error: unknown;
-    isError: boolean;
-    isLoading: boolean;
     refetch: () => void;
-}
+};
 
 export function mapFormsListResult(
     result: FormsListQueryResult,
