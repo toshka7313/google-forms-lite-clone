@@ -1,6 +1,7 @@
 import { Button } from '../../../shared/ui/Button';
 import { LinkButton } from '../../../shared/ui/LinkButton';
 import { PageLayout } from '../../../shared/ui/PageLayout';
+import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { Spinner } from '../../../shared/ui/Spinner';
 import type { FormFillerStatus } from '../hooks/useFormFiller';
 import { QuestionField } from './QuestionField';
@@ -29,12 +30,11 @@ export function FormFiller({ state }: FormFillerProps) {
     if (state.status === 'error') {
         return (
             <PageLayout title="Could not load form">
-                <section className={styles.error} role="alert">
-                    <p>{state.message}</p>
-                    <LinkButton to="/" variant="secondary">
-                        Back to forms
-                    </LinkButton>
-                </section>
+                <ErrorMessage
+                    message={state.message}
+                    onRetry={state.retry}
+                    title="Could not load form"
+                />
             </PageLayout>
         );
     }
