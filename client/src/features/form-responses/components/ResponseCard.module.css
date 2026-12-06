@@ -1,0 +1,51 @@
+.card {
+    display: grid;
+    gap: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    padding: var(--space-5);
+    background: var(--color-surface);
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+}
+
+.header h2,
+.header p {
+    margin: 0;
+}
+
+.header h2 {
+    font-size: 1.1rem;
+}
+
+.header p {
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+.answers {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+}
+
+.answer {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.answer dt {
+    font-weight: 650;
+}
+
+.answer dd {
+    margin: 0;
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+}
