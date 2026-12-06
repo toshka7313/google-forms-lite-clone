@@ -2,8 +2,19 @@ import type { BaseQueryFn } from '@reduxjs/toolkit/query';
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { graphqlRequestBaseQuery } from '@rtk-query/graphql-request-base-query';
 import type { DocumentNode } from 'graphql';
+import { getErrorMessage } from '../lib/getErrorMessage';
 
-const graphqlBaseQuery = graphqlRequestBaseQuery({ url: '/graphql' });
+const graphqlBaseQuery = graphqlRequestBaseQuery({
+    url:
+        typeof window === 'undefined'
+            ? '/graphql'
+            : new URL('/graphql', window.location.origin).toString(),
+    customErrors: (error) => ({
+        name: error.name,
+        message: getErrorMessage(error),
+        stack: error.stack,
+    }),
+});
 
 interface GraphQLRequestArgs {
     document: string | DocumentNode;

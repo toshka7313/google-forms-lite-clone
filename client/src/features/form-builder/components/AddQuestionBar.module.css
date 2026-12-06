@@ -1,0 +1,11 @@
+.bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--space-3);
+}
+
+.bar > div {
+    min-width: min(18rem, 100%);
+    flex: 1;
+}

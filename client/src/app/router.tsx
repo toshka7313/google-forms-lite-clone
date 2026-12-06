@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
 import { HomePage } from '../pages/HomePage';
 import { PlaceholderPage } from '../pages/PlaceholderPage';
+import { FormBuilderPage } from '../features/form-builder/pages/FormBuilderPage';
 
 export const router = createBrowserRouter([
     {
@@ -9,7 +10,7 @@ export const router = createBrowserRouter([
     },
     {
         path: '/forms/new',
-        element: <PlaceholderPage title="Create a form" />,
+        element: <FormBuilderPage />,
     },
     {
         path: '/forms/:id/fill',
