@@ -131,10 +131,12 @@ function BuilderRoute() {
     const builder = useFormBuilder();
     return (
         <BuilderForm
+            canSubmit={builder.canSubmit}
             draft={builder.draft}
             errors={builder.errors}
             handlers={builder.handlers}
             isSaving={builder.isSaving}
+            saveHint={builder.saveHint}
             onSubmit={() => void builder.submit()}
             submitError={builder.submitError}
         />
@@ -186,12 +188,29 @@ describe('form builder integration', () => {
     it('blocks invalid drafts, displays errors, and submits valid mutation variables', async () => {
         renderBuilder();
 
-        fireEvent.click(screen.getByRole('button', { name: 'Save form' }));
-        expect(await screen.findByText('Title is required.')).toBeTruthy();
         expect(
-            screen.getByText('At least one question is required.'),
+            screen
+                .getByRole('button', { name: 'Save form' })
+                .hasAttribute('disabled'),
+        ).toBe(true);
+        expect(
+            screen.getByText(
+                'Add a title and at least one valid question to save',
+            ),
         ).toBeTruthy();
         expect(submittedVariables).toBeUndefined();
+
+        fireEvent.change(screen.getByLabelText('Form title'), {
+            target: { value: ' ' },
+        });
+        expect(
+            await screen.findByText('Title is required.'),
+        ).toBeTruthy();
+        expect(
+            screen
+                .getByRole('button', { name: 'Save form' })
+                .hasAttribute('disabled'),
+        ).toBe(true);
 
         fireEvent.change(screen.getByLabelText('Form title'), {
             target: { value: '  Feedback form  ' },
@@ -213,6 +232,11 @@ describe('form builder integration', () => {
             target: { value: 'Okay' },
         });
         fireEvent.click(screen.getByLabelText('Required question'));
+        expect(
+            screen
+                .getByRole('button', { name: 'Save form' })
+                .hasAttribute('disabled'),
+        ).toBe(false);
         fireEvent.click(screen.getByRole('button', { name: 'Save form' }));
 
         await waitFor(() => {

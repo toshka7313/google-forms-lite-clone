@@ -38,6 +38,8 @@ interface BuilderFormProps {
     errors: ValidationIssue[];
     handlers: FormBuilderHandlers;
     isSaving: boolean;
+    canSubmit: boolean;
+    saveHint: string | null;
     onSubmit: () => void;
     submitError: string | null;
 }
@@ -47,6 +49,8 @@ export function BuilderForm({
     errors,
     handlers,
     isSaving,
+    canSubmit,
+    saveHint,
     onSubmit,
     submitError,
 }: BuilderFormProps) {
@@ -163,7 +167,16 @@ export function BuilderForm({
                     </p>
                 )}
                 <div className={styles.footer}>
-                    <Button disabled={isSaving} type="submit">
+                    {saveHint && (
+                        <p id="save-form-hint" className={styles.submitError}>
+                            {saveHint}
+                        </p>
+                    )}
+                    <Button
+                        aria-describedby={saveHint ? 'save-form-hint' : undefined}
+                        disabled={!canSubmit || isSaving}
+                        type="submit"
+                    >
                         {isSaving ? 'Saving…' : 'Save form'}
                     </Button>
                 </div>

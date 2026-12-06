@@ -57,6 +57,9 @@ export function useFormBuilder() {
     };
 
     const canSubmit = validateFormInput(toFormInput(draft)).length === 0;
+    const saveHint = canSubmit
+        ? null
+        : 'Add a title and at least one valid question to save';
 
     async function submit(event?: FormEvent<HTMLFormElement>) {
         event?.preventDefault();
@@ -79,6 +82,7 @@ export function useFormBuilder() {
         draft,
         errors,
         canSubmit,
+        saveHint,
         handlers,
         submit,
         isSaving,

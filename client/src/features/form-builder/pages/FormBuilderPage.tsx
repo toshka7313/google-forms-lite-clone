@@ -6,10 +6,12 @@ export function FormBuilderPage() {
 
     return (
         <BuilderForm
+            canSubmit={builder.canSubmit}
             draft={builder.draft}
             errors={builder.errors}
             handlers={builder.handlers}
             isSaving={builder.isSaving}
+            saveHint={builder.saveHint}
             onSubmit={() => {
                 void builder.submit();
             }}
