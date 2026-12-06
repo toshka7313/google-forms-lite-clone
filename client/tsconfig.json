@@ -3,8 +3,8 @@
     "compilerOptions": {
         "noEmit": true,
         "jsx": "react-jsx",
-        "rootDir": "src",
-        "types": ["react", "react-dom"]
+        "rootDir": ".",
+        "types": ["node", "react", "react-dom", "vite/client"]
     },
-    "include": ["src/**/*.ts", "src/**/*.tsx"]
+    "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts"]
 }

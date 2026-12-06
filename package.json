@@ -8,10 +8,10 @@
     },
     "scripts": {
         "predev": "pnpm codegen",
-        "predev:server": "pnpm codegen",
         "dev": "concurrently --kill-others-on-fail \"pnpm dev:server\" \"pnpm dev:client\"",
         "dev:server": "pnpm --filter @forms/server dev",
         "dev:client": "pnpm --filter @forms/client dev",
+        "build": "pnpm --filter @forms/client build && pnpm --filter @forms/server typecheck",
         "codegen": "graphql-codegen --config codegen.ts",
         "codegen:check": "pnpm codegen && git diff --exit-code -- packages/shared/src/generated/types.ts server/src/generated/resolvers.ts client/src/shared/api/generated.ts",
         "pretypecheck": "pnpm codegen",
