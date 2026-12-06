@@ -93,6 +93,7 @@ Variables:
 | `pnpm lint`          | Run ESLint across the repository.                              |
 | `pnpm test`          | Run all Vitest tests.                                          |
 | `pnpm build`         | Build the client and type-check the server.                    |
+| `pnpm verify`        | Run codegen, lint, typecheck, test, and build checks in order. |
 
 ## GraphQL code generation
 

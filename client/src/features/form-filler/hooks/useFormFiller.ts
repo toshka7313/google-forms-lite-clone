@@ -19,7 +19,7 @@ import { buildSubmitVariables } from '../services/buildSubmitVariables';
 
 export type FormFillerStatus =
     | { status: 'loading' }
-    | { status: 'error'; message: string }
+    | { status: 'error'; message: string; retry: () => void }
     | { status: 'notFound' }
     | {
           status: 'ready';
@@ -129,7 +129,13 @@ export function useFormFiller(id: string | undefined): FormFillerStatus {
         return { status: 'loading' };
     }
     if (query.isError) {
-        return { status: 'error', message: getErrorMessage(query.error) };
+        return {
+            status: 'error',
+            message: getErrorMessage(query.error),
+            retry: () => {
+                void query.refetch();
+            },
+        };
     }
     if (form === null || form === undefined) {
         return { status: 'notFound' };

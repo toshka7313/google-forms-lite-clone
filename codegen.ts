@@ -3,6 +3,9 @@ import type { CodegenConfig } from '@graphql-codegen/cli';
 const config: CodegenConfig = {
     schema: 'packages/shared/src/schema.graphql',
     documents: 'packages/shared/src/operations/**/*.graphql',
+    hooks: {
+        afterAllFileWrite: ['node scripts/remove-generated-rtk-casts.mjs'],
+    },
     generates: {
         'packages/shared/src/generated/types.ts': {
             plugins: ['typescript'],

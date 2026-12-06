@@ -1,12 +1,11 @@
 import { MAX_OPTION_LENGTH, MAX_OPTIONS_PER_QUESTION } from '@forms/shared';
 import { Button } from '../../../shared/ui/Button';
 import { TextField } from '../../../shared/ui/TextField';
-import type { ValidationIssue } from '@forms/shared';
 import styles from './OptionsEditor.module.css';
 
 interface OptionsEditorProps {
     clientId: string;
-    errors: ValidationIssue[];
+    errorsByPath: Record<string, string>;
     questionIndex: number;
     onAdd: () => void;
     onChange: (index: number, value: string) => void;
@@ -16,7 +15,7 @@ interface OptionsEditorProps {
 
 export function OptionsEditor({
     clientId,
-    errors,
+    errorsByPath,
     questionIndex,
     onAdd,
     onChange,
@@ -28,9 +27,7 @@ export function OptionsEditor({
             <legend>Answer options</legend>
             {options.map((option, index) => {
                 const path = `questions[${questionIndex}].options[${index}]`;
-                const error = errors.find(
-                    (issue) => issue.path === path,
-                )?.message;
+                const error = errorsByPath[path];
 
                 return (
                     <div className={styles.optionRow} key={index}>

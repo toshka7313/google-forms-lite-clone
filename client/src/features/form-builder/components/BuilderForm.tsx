@@ -3,7 +3,6 @@ import {
     MAX_FORM_TITLE_LENGTH,
     MAX_QUESTIONS,
 } from '@forms/shared';
-import type { ValidationIssue } from '@forms/shared';
 import { Button } from '../../../shared/ui/Button';
 import { PageLayout } from '../../../shared/ui/PageLayout';
 import { TextArea } from '../../../shared/ui/TextArea';
@@ -35,28 +34,28 @@ export interface FormBuilderHandlers {
 
 interface BuilderFormProps {
     draft: FormDraft;
-    errors: ValidationIssue[];
+    errorsByPath: Record<string, string>;
     handlers: FormBuilderHandlers;
     isSaving: boolean;
+    canSubmit: boolean;
+    saveHint: string | null;
     onSubmit: () => void;
     submitError: string | null;
 }
 
 export function BuilderForm({
     draft,
-    errors,
+    errorsByPath,
     handlers,
     isSaving,
+    canSubmit,
+    saveHint,
     onSubmit,
     submitError,
 }: BuilderFormProps) {
-    const titleError = errors.find((issue) => issue.path === 'title')?.message;
-    const descriptionError = errors.find(
-        (issue) => issue.path === 'description',
-    )?.message;
-    const questionCountError = errors.find(
-        (issue) => issue.path === 'questions',
-    )?.message;
+    const titleError = errorsByPath.title;
+    const descriptionError = errorsByPath.description;
+    const questionCountError = errorsByPath.questions;
 
     return (
         <PageLayout title="Create a form">
@@ -106,7 +105,7 @@ export function BuilderForm({
                     )}
                     {draft.questions.map((question, index) => (
                         <QuestionCard
-                            errors={errors}
+                            errorsByPath={errorsByPath}
                             index={index}
                             key={question.clientId}
                             onMove={(direction) =>
@@ -163,7 +162,16 @@ export function BuilderForm({
                     </p>
                 )}
                 <div className={styles.footer}>
-                    <Button disabled={isSaving} type="submit">
+                    {saveHint && (
+                        <p id="save-form-hint" className={styles.submitError}>
+                            {saveHint}
+                        </p>
+                    )}
+                    <Button
+                        aria-describedby={saveHint ? 'save-form-hint' : undefined}
+                        disabled={!canSubmit || isSaving}
+                        type="submit"
+                    >
                         {isSaving ? 'Saving…' : 'Save form'}
                     </Button>
                 </div>

@@ -1,4 +1,5 @@
 import type { FormFieldsFragment } from '../../../shared/api/generated';
+import { RequiredIndicator } from '../../../shared/ui/RequiredIndicator';
 import styles from './QuestionField.module.css';
 
 type FormQuestion = FormFieldsFragment['questions'][number];
@@ -19,16 +20,13 @@ export function QuestionField({
     values,
 }: QuestionFieldProps) {
     const errorId = `${question.id}-error`;
-    const requiredText = question.required ? (
-        <span className={styles.required}>Required</span>
-    ) : null;
-
     switch (question.type) {
         case 'TEXT':
             return (
                 <div className={styles.field}>
                     <label className={styles.label} htmlFor={question.id}>
-                        {question.title} {requiredText}
+                        {question.title}
+                        <RequiredIndicator required={question.required} />
                     </label>
                     <input
                         aria-describedby={error ? errorId : undefined}
@@ -56,9 +54,11 @@ export function QuestionField({
                     aria-invalid={Boolean(error)}
                     aria-required={question.required}
                     className={styles.group}
+                    role="radiogroup"
                 >
                     <legend>
-                        {question.title} {requiredText}
+                        {question.title}
+                        <RequiredIndicator required={question.required} />
                     </legend>
                     {question.options.map((option, index) => {
                         const optionId = `${question.id}-option-${index}`;
@@ -93,11 +93,11 @@ export function QuestionField({
                 <fieldset
                     aria-describedby={error ? errorId : undefined}
                     aria-invalid={Boolean(error)}
-                    aria-required={question.required}
                     className={styles.group}
                 >
                     <legend>
-                        {question.title} {requiredText}
+                        {question.title}
+                        <RequiredIndicator required={question.required} />
                     </legend>
                     {question.options.map((option, index) => {
                         const optionId = `${question.id}-option-${index}`;
@@ -129,7 +129,8 @@ export function QuestionField({
             return (
                 <div className={styles.field}>
                     <label className={styles.label} htmlFor={question.id}>
-                        {question.title} {requiredText}
+                        {question.title}
+                        <RequiredIndicator required={question.required} />
                     </label>
                     <input
                         aria-describedby={error ? errorId : undefined}

@@ -4,7 +4,11 @@ import { validateFormInput } from '@forms/shared';
 import { useAppDispatch, useAppSelector } from '../../../app/hooks';
 import { useCreateFormMutation } from '../../../shared/api/enhancedApi';
 import { getErrorMessage } from '../../../shared/lib/getErrorMessage';
-import { selectDraft, selectDraftErrors } from '../selectors';
+import {
+    selectDraft,
+    selectDraftErrors,
+    selectDraftErrorsByPath,
+} from '../selectors';
 import {
     addOption as addOptionAction,
     addQuestion as addQuestionAction,
@@ -29,6 +33,7 @@ export function useFormBuilder() {
     const navigate = useNavigate();
     const draft = useAppSelector(selectDraft);
     const errors = useAppSelector(selectDraftErrors);
+    const errorsByPath = useAppSelector(selectDraftErrorsByPath);
     const [createForm, { isLoading: isSaving }] = useCreateFormMutation();
     const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -57,6 +62,9 @@ export function useFormBuilder() {
     };
 
     const canSubmit = validateFormInput(toFormInput(draft)).length === 0;
+    const saveHint = canSubmit
+        ? null
+        : 'Add a title and at least one valid question to save';
 
     async function submit(event?: FormEvent<HTMLFormElement>) {
         event?.preventDefault();
@@ -78,7 +86,9 @@ export function useFormBuilder() {
     return {
         draft,
         errors,
+        errorsByPath,
         canSubmit,
+        saveHint,
         handlers,
         submit,
         isSaving,
