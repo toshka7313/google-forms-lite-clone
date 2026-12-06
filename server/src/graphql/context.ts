@@ -1,3 +1,5 @@
+import type { GraphQLServices } from '../app/services.js';
+
 export interface GraphQLContext {
-    readonly services: Readonly<Record<string, unknown>>;
+    services: GraphQLServices;
 }
