@@ -1,0 +1,19 @@
+{
+    "name": "@forms/server",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "tsx watch src/index.ts",
+        "start": "tsx src/index.ts",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@forms/shared": "workspace:*",
+        "graphql": "16.15.0",
+        "graphql-yoga": "5.24.6"
+    },
+    "devDependencies": {
+        "tsx": "4.23.15"
+    }
+}

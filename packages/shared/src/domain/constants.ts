@@ -1,0 +1,7 @@
+export const MAX_FORM_TITLE_LENGTH = 120;
+export const MAX_DESCRIPTION_LENGTH = 500;
+export const MAX_QUESTION_TITLE_LENGTH = 200;
+export const MAX_TEXT_ANSWER_LENGTH = 2000;
+export const MAX_QUESTIONS = 50;
+export const MAX_OPTIONS_PER_QUESTION = 20;
+export const MAX_OPTION_LENGTH = 100;
