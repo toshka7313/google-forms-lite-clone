@@ -180,6 +180,60 @@ afterAll(() => {
 });
 
 describe('form filler integration', () => {
+    it('shows not found without retry for a missing form', async () => {
+        server.use(
+            http.post('*/graphql', () =>
+                HttpResponse.json({
+                    data: { form: null },
+                }),
+            ),
+        );
+
+        renderFiller();
+
+        expect(
+            await screen.findByRole('heading', { name: 'Form not found' }),
+        ).toBeTruthy();
+        expect(
+            screen.queryByRole('button', { name: 'Retry' }),
+        ).toBeNull();
+    });
+
+    it('recovers from a network error when Retry is clicked', async () => {
+        let formRequests = 0;
+        server.use(
+            http.post('*/graphql', async ({ request }) => {
+                const value = await request.json();
+                if (!isRecord(value) || typeof value.query !== 'string') {
+                    throw new Error('The GraphQL request body is invalid.');
+                }
+                if (value.query.includes('query Form')) {
+                    formRequests += 1;
+                    if (formRequests === 1) {
+                        return HttpResponse.error();
+                    }
+                    return HttpResponse.json({ data: { form } });
+                }
+                return HttpResponse.json({ data: { form } });
+            }),
+        );
+
+        renderFiller();
+
+        expect(
+            await screen.findByRole('heading', {
+                name: 'Could not load form',
+                level: 1,
+            }),
+        ).toBeTruthy();
+        fireEvent.click(screen.getByRole('button', { name: 'Retry' }));
+
+        expect(
+            await screen.findByRole('heading', { name: 'Event feedback' }),
+        ).toBeTruthy();
+        expect(formRequests).toBe(2);
+    });
+
     it('validates required answers and successfully submits all field types', async () => {
         renderFiller();
 
@@ -237,6 +291,56 @@ describe('form filler integration', () => {
         expect(
             screen.getByRole('textbox', { name: /Your name/ }),
         ).toMatchObject({ value: '' });
+    });
+
+    it('shows server BAD_USER_INPUT issues and preserves entered values', async () => {
+        server.use(
+            http.post('*/graphql', async ({ request }) => {
+                const value = await request.json();
+                if (!isRecord(value) || typeof value.query !== 'string') {
+                    throw new Error('The GraphQL request body is invalid.');
+                }
+                if (value.query.includes('mutation SubmitResponse')) {
+                    return HttpResponse.json({
+                        errors: [
+                            {
+                                message: 'Invalid response',
+                                extensions: {
+                                    code: 'BAD_USER_INPUT',
+                                    issues: [
+                                        {
+                                            path: 'answers',
+                                            message:
+                                                'A server-side answer is invalid.',
+                                        },
+                                    ],
+                                },
+                            },
+                        ],
+                    });
+                }
+                return HttpResponse.json({ data: { form } });
+            }),
+        );
+        renderFiller();
+
+        const nameInput = await screen.findByRole('textbox', {
+            name: /Your name/,
+        });
+        fireEvent.change(nameInput, { target: { value: 'Taylor' } });
+        fireEvent.click(screen.getByRole('radio', { name: 'Okay' }));
+        fireEvent.click(screen.getByRole('checkbox', { name: 'Food' }));
+        fireEvent.change(screen.getByLabelText(/Event date/), {
+            target: { value: '2026-12-06' },
+        });
+        fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+
+        expect(
+            await screen.findByText('answers: A server-side answer is invalid.'),
+        ).toBeTruthy();
+        expect(
+            screen.getByRole('textbox', { name: /Your name/ }),
+        ).toMatchObject({ value: 'Taylor' });
     });
 
     it('shows server errors and preserves entered values', async () => {
