@@ -1,0 +1,68 @@
+.field,
+.group {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.group {
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    padding: 0;
+}
+
+.label,
+.group legend {
+    color: var(--color-text);
+    font-weight: 650;
+}
+
+.input {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-control);
+    padding: 0.7rem 0.8rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.input:focus-visible,
+.choice input:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+.input[aria-invalid='true'],
+.group[aria-invalid='true'] {
+    outline: 1px solid #dc2626;
+}
+
+.choice {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.25rem 0;
+}
+
+.choice input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--color-brand);
+}
+
+.required {
+    margin-left: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.error {
+    margin: 0;
+    color: #b91c1c;
+    font-size: 0.9rem;
+}
