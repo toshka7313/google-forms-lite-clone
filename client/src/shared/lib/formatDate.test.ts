@@ -8,7 +8,21 @@ describe('formatDate', () => {
         );
     });
 
-    it('rejects invalid date strings', () => {
-        expect(() => formatDate('not-a-date')).toThrow(RangeError);
+    it('formats a date-only string without timezone shifts', () => {
+        const previousTimezone = process.env.TZ;
+        process.env.TZ = 'America/Los_Angeles';
+        try {
+            expect(formatDate('2025-06-05', 'en-US')).toBe('Jun 5, 2025');
+        } finally {
+            process.env.TZ = previousTimezone;
+        }
+    });
+
+    it('returns invalid strings unchanged', () => {
+        expect(formatDate('not-a-date')).toBe('not-a-date');
+    });
+
+    it('returns a placeholder for empty strings', () => {
+        expect(formatDate('')).toBe('-');
     });
 });
