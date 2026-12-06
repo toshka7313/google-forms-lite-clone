@@ -65,9 +65,7 @@
 }
 
 .titleRow h1:focus {
-    border-radius: var(--radius-control);
-    outline: 3px solid var(--color-focus);
-    outline-offset: 4px;
+    outline: none;
 }
 
 .titleRow nav {
