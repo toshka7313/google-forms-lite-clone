@@ -38,25 +38,55 @@ function formatIssues(value: unknown): string | undefined {
     return messages.length > 0 ? messages.join('; ') : undefined;
 }
 
-function getClientErrorMessage(error: ClientError): string {
-    const errors = error.response.errors;
-    const badInputError = errors?.find(
-        (graphqlError) => graphqlError.extensions.code === 'BAD_USER_INPUT',
+interface GraphQLClientErrorLike {
+    message: string;
+    response: {
+        errors?: unknown[];
+    };
+}
+
+function isGraphQLClientErrorLike(
+    error: unknown,
+): error is GraphQLClientErrorLike {
+    return (
+        isRecord(error) &&
+        typeof error.message === 'string' &&
+        isRecord(error.response) &&
+        Array.isArray(error.response.errors)
+    );
+}
+
+function getClientErrorMessage(error: GraphQLClientErrorLike): string {
+    const errors = error.response.errors ?? [];
+    const badInputError = errors.find(
+        (graphqlError) =>
+            isRecord(graphqlError) &&
+            isRecord(graphqlError.extensions) &&
+            graphqlError.extensions.code === 'BAD_USER_INPUT',
     );
 
     if (badInputError !== undefined) {
-        const issuesMessage = formatIssues(badInputError.extensions.issues);
+        const issuesMessage =
+            isRecord(badInputError) && isRecord(badInputError.extensions)
+                ? formatIssues(badInputError.extensions.issues)
+                : undefined;
 
         if (issuesMessage !== undefined) {
             return issuesMessage;
         }
     }
 
-    return errors?.[0]?.message ?? error.message;
+    const firstError = errors.find(
+        (graphqlError) =>
+            isRecord(graphqlError) && typeof graphqlError.message === 'string',
+    );
+    return isRecord(firstError) && typeof firstError.message === 'string'
+        ? firstError.message
+        : error.message;
 }
 
 export function getErrorMessage(error: unknown): string {
-    if (error instanceof ClientError) {
+    if (error instanceof ClientError || isGraphQLClientErrorLike(error)) {
         return getClientErrorMessage(error);
     }
 
