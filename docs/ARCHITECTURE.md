@@ -1,11 +1,18 @@
 # Architecture decisions
 
-- **pnpm workspaces:** Keep the client, server, and shared contract in one small monorepo without adding an orchestration layer.
-- **Schema-first GraphQL:** `packages/shared/src/schema.graphql` is the readable contract; generated types and operations follow it.
-- **Generated enum representation:** Use TypeScript string-union types rather than runtime enums to avoid unnecessary generated JavaScript.
-- **Node compatibility:** Use the latest GraphQL Code Generator and GraphQL majors compatible with the declared Node 20 floor; their newer majors require Node 22.
-- **DateTime mapping:** Represent the custom scalar as an ISO-8601 string at the TypeScript boundary.
-- **Answer representation:** Store each answer as `values: [String!]!` so all question kinds use the same schema shape; validation distinguishes their rules.
-- **Nullability:** Keep lists and their items non-null, and generate IDs and timestamps on the server; a missing `form(id)` remains nullable as required by the task.
-- **Generated client API:** Inject generated RTK Query hooks into a small `graphql-request` base API, matching RTK Query's documented GraphQL codegen integration.
-- **Server and validation:** Use GraphQL Yoga with per-app in-memory repositories; keep validation pure in `@forms/shared` so server services and client UX use the same rules.
+This project follows the supplied Google Forms Lite prompt. The decisions below record the selected implementation and its alternatives.
+
+- **pnpm workspaces** -> Alternatives: separate repositories or a larger monorepo orchestrator. -> A workspace keeps the client, server, and shared GraphQL contract together without adding tooling overhead for three packages.
+- **Schema-first GraphQL and code generation** -> Alternatives: hand-maintained client/server types or a code-first schema. -> The SDL is the readable contract; GraphQL Code Generator produces shared schema types, resolver types, operation types, and RTK Query hooks from it.
+- **GraphQL Yoga** -> Alternatives: NestJS, Apollo Server, or a hand-built GraphQL HTTP endpoint. -> Yoga provides GraphiQL and a small standards-based server without a framework layer this application does not need.
+- **Uniform `Answer.values` lists** -> Alternatives: question-type-specific GraphQL unions or separate answer fields. -> One `[String!]!` shape supports text, date, single-choice, and checkbox answers while keeping validation explicit and shared.
+- **Server-authoritative validation shared with the client** -> Alternatives: duplicate client/server rules or client-only checks. -> Pure validators in `@forms/shared` give users immediate feedback and ensure the server remains the final authority.
+- **RTK Query as server-state storage; slices only for drafts and entered values** -> Alternatives: copying forms and responses into feature slices or using component-local state for API data. -> The query cache already provides normalized lifecycle and request handling; the form builder and filler slices hold only transient user input.
+- **`enhanceEndpoints` for cache tags** -> Alternatives: hand-written endpoints or manual cache updates. -> Generated endpoint hooks remain the API source, while `Form` and `Responses` tags express list invalidation and refresh responses after submission.
+- **Just-in-time shared package** -> Alternatives: build and publish a separate shared package. -> Workspace exports point to TypeScript source, avoiding a build step while letting both packages import the same validators and schema types.
+- **Generated files committed** -> Alternatives: generate only in developer environments or commit generated output. -> Committed output makes client hooks and server resolver types inspectable and keeps CI able to detect stale code with `pnpm codegen:check`.
+- **No server bundling** -> Alternatives: bundle the server or add a server build pipeline. -> `tsx` runs the small server directly and consumes the shared TypeScript workspace source without another build step.
+- **Tightened GraphQL nullability** -> Alternatives: retain nullable lists/items from the initial task brief. -> Lists and their items are non-null because the implementation always returns arrays; generated IDs and timestamps are non-null because the server supplies them. A missing `form(id)` remains nullable, as required by the task.
+- **String choice options without IDs** -> Alternatives: model every option as an independently identified entity. -> String options keep this clone small and align with the schema; renaming an option can orphan old response values, which is an acceptable limitation for this scope.
+- **UTC date display** -> Alternatives: format timestamps in the browser's local timezone. -> Date-only answers retain their calendar day regardless of the viewer's timezone, while submitted-at timestamps use the shared UTC formatter.
+- **Focused route and submission targets** -> Alternatives: leave focus at the clicked link or submit control. -> Page headings receive focus after route changes, and submit feedback receives focus after a result, so keyboard and assistive-technology users are oriented to the new content.
