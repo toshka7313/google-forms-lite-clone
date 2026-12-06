@@ -6,6 +6,12 @@
     background: var(--color-surface);
 }
 
+.feedback:focus,
+.error:focus {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
 .feedback p,
 .error p {
     margin: 0;
