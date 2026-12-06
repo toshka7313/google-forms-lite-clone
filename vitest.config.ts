@@ -6,6 +6,7 @@ export default defineConfig({
             'packages/**/*.test.ts',
             'server/**/*.test.ts',
             'client/**/*.test.ts',
+            'client/**/*.test.tsx',
         ],
     },
 });
