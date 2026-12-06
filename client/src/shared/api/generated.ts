@@ -174,19 +174,19 @@ export const SubmitResponseDocument = new TypedDocumentString(`
 const injectedRtkApi = api.injectEndpoints({
   endpoints: (build) => ({
     Forms: build.query<FormsQuery, FormsQueryVariables | void>({
-      query: (variables) => ({ document: FormsDocument as unknown as string, variables })
+      query: (variables) => ({ document: FormsDocument, variables })
     }),
     Form: build.query<FormQuery, FormQueryVariables>({
-      query: (variables) => ({ document: FormDocument as unknown as string, variables })
+      query: (variables) => ({ document: FormDocument, variables })
     }),
     Responses: build.query<ResponsesQuery, ResponsesQueryVariables>({
-      query: (variables) => ({ document: ResponsesDocument as unknown as string, variables })
+      query: (variables) => ({ document: ResponsesDocument, variables })
     }),
     CreateForm: build.mutation<CreateFormMutation, CreateFormMutationVariables>({
-      query: (variables) => ({ document: CreateFormDocument as unknown as string, variables })
+      query: (variables) => ({ document: CreateFormDocument, variables })
     }),
     SubmitResponse: build.mutation<SubmitResponseMutation, SubmitResponseMutationVariables>({
-      query: (variables) => ({ document: SubmitResponseDocument as unknown as string, variables })
+      query: (variables) => ({ document: SubmitResponseDocument, variables })
     }),
   }),
 });

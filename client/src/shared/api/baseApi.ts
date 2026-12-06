@@ -17,7 +17,10 @@ const graphqlBaseQuery = graphqlRequestBaseQuery({
 });
 
 interface GraphQLRequestArgs {
-    document: string | DocumentNode;
+    document:
+        | string
+        | DocumentNode
+        | { readonly toString: () => string };
     variables?: Record<string, unknown> | void;
 }
 
@@ -31,9 +34,11 @@ const normalizedBaseQuery: BaseQueryFn<
     GraphQLRequestError
 > = (args, api, extraOptions) => {
     const document =
-        args.document instanceof String
-            ? args.document.toString()
-            : args.document;
+        typeof args.document === 'string'
+            ? args.document
+            : 'kind' in args.document
+              ? args.document
+              : args.document.toString();
 
     return graphqlBaseQuery(
         { document, variables: args.variables },
