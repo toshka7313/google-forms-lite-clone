@@ -8,3 +8,4 @@
 - **Answer representation:** Store each answer as `values: [String!]!` so all question kinds use the same schema shape; validation distinguishes their rules.
 - **Nullability:** Keep lists and their items non-null, and generate IDs and timestamps on the server; a missing `form(id)` remains nullable as required by the task.
 - **Generated client API:** Inject generated RTK Query hooks into a small `graphql-request` base API, matching RTK Query's documented GraphQL codegen integration.
+- **Server and validation:** Use GraphQL Yoga with per-app in-memory repositories; keep validation pure in `@forms/shared` so server services and client UX use the same rules.
