@@ -197,7 +197,7 @@ describe('form filler integration', () => {
         ).toBe('true');
         expect(
             screen
-                .getByRole('group', { name: /Rating/ })
+                .getByRole('radiogroup', { name: /Rating/ })
                 .getAttribute('aria-invalid'),
         ).toBe('true');
         expect(
